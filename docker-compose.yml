@@ -1,0 +1,18 @@
+services:
+  audit-webhook-receiver:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3080:3080"
+    environment:
+      PORT: "3080"
+      # Ista tajna koju upišeš u HelpDesk: private.security.auditWebhook.secret
+      WEBHOOK_SECRET: "${WEBHOOK_SECRET}"
+      # Odbaci request ako je timestamp stariji od N sekundi (default 300)
+      MAX_SKEW_SECONDS: "${MAX_SKEW_SECONDS:-300}"
+    volumes:
+      # Opcionalno: trajni log na disk
+      - audit_events:/data
+
+volumes:
+  audit_events:
